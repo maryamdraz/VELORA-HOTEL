@@ -1,0 +1,51 @@
+{% extends "_base.html" %}
+{% block title %}{{ room.room_type }} | VELORA Mansoura{% endblock %}
+{% block content %}
+<section class="py-10 border-b border-light-outline-variant bg-light-surface-container-low">
+  <div class="max-w-7xl mx-auto px-gutter-lg">
+    <a href="/rooms" class="text-label-md text-light-secondary hover:underline">← Back to all rooms &amp; suites</a>
+    <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container">
+        <img src="{{ room.image }}" alt="{{ room.room_type }}" class="w-full aspect-[4/3] object-cover">
+      </div>
+      <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <span class="text-label-sm uppercase tracking-widest text-light-secondary">{{ room.view }}</span>
+          <span class="text-headline-sm font-headline text-light-primary tabular-nums">${{ "%.0f"|format(room.rate) }}<span class="text-body-sm text-light-on-surface-variant font-body"> / night</span></span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface">{{ room.room_type }}</h1>
+        <p class="text-body-md text-light-on-surface-variant">{{ room.summary }}</p>
+        <div class="grid grid-cols-3 gap-3 py-3 border-y border-light-outline-variant text-center">
+          <div><div class="text-label-sm text-light-outline">Size</div><div class="text-title-md text-light-on-surface">{{ room.size }}</div></div>
+          <div><div class="text-label-sm text-light-outline">Capacity</div><div class="text-title-md text-light-on-surface">Up to {{ room.capacity }}</div></div>
+          <div><div class="text-label-sm text-light-outline">Bedding</div><div class="text-title-md text-light-on-surface">{{ room.bed }}</div></div>
+        </div>
+        <div>
+          <h2 class="text-label-md uppercase tracking-wider text-light-secondary mb-2">Included Amenities</h2>
+          <ul class="grid grid-cols-2 gap-2 text-body-sm text-light-on-surface-variant">
+            {% for a in room.amenities %}
+            <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-gold text-[16px]">check_circle</span>{{ a }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <a href="/booking?room_type={{ room.room_type|urlencode }}" class="w-full text-center py-3 rounded-sm bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors">Reserve {{ room.room_type }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="max-w-7xl mx-auto px-gutter-lg">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-4">Live Room Inventory ({{ physical_rooms|length }} suites/rooms)</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+      {% for pr in physical_rooms %}
+      <div class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-1">
+        <span class="text-title-md text-light-primary">Room {{ pr.room_number }}</span>
+        <span class="text-body-sm text-light-on-surface-variant">${{ "%.0f"|format(pr.rate) }}/night</span>
+        <span class="text-label-sm uppercase {{ 'text-success' if pr.status=='clean' else 'text-warning' }}">{{ pr.status }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

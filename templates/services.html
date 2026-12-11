@@ -1,0 +1,70 @@
+{% extends "_base.html" %}
+{% block title %}Services &amp; Dining | VELORA Mansoura{% endblock %}
+{% block content %}
+<section class="bg-light-primary text-light-on-primary py-16">
+  <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-3">
+    <span class="text-label-md uppercase tracking-widest text-gold-soft">Wellness, Leisure &amp; Culinary</span>
+    <h1 class="font-headline text-display-lg-mobile md:text-display-lg">Hotel Services &amp; Dining</h1>
+    <p class="text-body-lg text-light-on-primary-container max-w-2xl">Explore our heated infinity pool, thermal spa, private conference salons, and Al-Nile signature dining menu.</p>
+  </div>
+</section>
+
+<section class="py-14">
+  <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+      <img src="/static/images/pool.jpg" alt="Infinity Pool" class="w-full aspect-[4/3] object-cover">
+      <div class="p-5 flex flex-col gap-2">
+        <h2 class="font-headline text-headline-sm">Infinity Pool &amp; Cabanas</h2>
+        <p class="text-body-sm text-light-on-surface-variant">Heated outdoor pool bordered by olive trees and shaded private cabanas.</p>
+      </div>
+    </article>
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+      <img src="/static/images/spa.jpg" alt="Thermal Spa" class="w-full aspect-[4/3] object-cover">
+      <div class="p-5 flex flex-col gap-2">
+        <h2 class="font-headline text-headline-sm">Spa &amp; Wellness</h2>
+        <p class="text-body-sm text-light-on-surface-variant">Six private treatment suites, marble hammam, and vitality thermal pool.</p>
+      </div>
+    </article>
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+      <img src="/static/images/restaurant.jpg" alt="Al-Nile Restaurant" class="w-full aspect-[4/3] object-cover">
+      <div class="p-5 flex flex-col gap-2">
+        <h2 class="font-headline text-headline-sm">Al-Nile Dining</h2>
+        <p class="text-body-sm text-light-on-surface-variant">Contemporary Mediterranean and Egyptian seasonal tasting menus.</p>
+      </div>
+    </article>
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+      <img src="/static/images/facilities.jpg" alt="Hotel Facilities" class="w-full aspect-[4/3] object-cover">
+      <div class="p-5 flex flex-col gap-2">
+        <h2 class="font-headline text-headline-sm">Fitness &amp; Salons</h2>
+        <p class="text-body-sm text-light-on-surface-variant">24-hour Technogym studio, executive conference salons, and chauffeur service.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="py-14 bg-light-surface-container-low border-t border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-label-md uppercase tracking-widest text-light-secondary">In-Room &amp; Restaurant</span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface">Al-Nile Signature Menu</h2>
+      </div>
+      <a href="/guest" class="px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary text-label-lg self-start">Order to Your Room →</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for item in menu_items %}
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-label-sm uppercase tracking-wider text-light-secondary">{{ item.category }}</span>
+            <span class="text-title-md text-light-primary tabular-nums">${{ "%.2f"|format(item.price) }}</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-light-on-surface mt-1">{{ item.name }}</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">{{ item.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

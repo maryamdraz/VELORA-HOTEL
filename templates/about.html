@@ -1,0 +1,46 @@
+{% extends "_base.html" %}
+{% block title %}About Us | VELORA Mansoura{% endblock %}
+{% block content %}
+<section class="bg-light-primary text-light-on-primary py-16">
+  <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-3">
+    <span class="text-label-md uppercase tracking-widest text-gold-soft">Our Heritage</span>
+    <h1 class="font-headline text-display-lg-mobile md:text-display-lg">Quiet Egyptian Luxury on the Nile</h1>
+    <p class="text-body-lg text-light-on-primary-container max-w-2xl">Designed as a serene urban sanctuary in Mansoura, VELORA pairs limestone architecture, lush olive courtyards, and personalized five-star hospitality.</p>
+  </div>
+</section>
+
+<section class="py-14">
+  <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <div class="overflow-hidden rounded-md border border-light-outline-variant">
+      <img src="/static/images/exterior.jpg" alt="VELORA Hotel Exterior" class="w-full aspect-[4/3] object-cover">
+    </div>
+    <div class="flex flex-col gap-5">
+      <span class="text-label-md uppercase tracking-widest text-light-secondary">Architecture &amp; Craft</span>
+      <h2 class="font-headline text-headline-lg text-light-on-surface">Rooted in Mansoura, Crafted for Serenity</h2>
+      <p class="text-body-md text-light-on-surface-variant">From our travertine-clad arrival gallery to our riverfront Presidential Suites, every space at VELORA is proportioned for calm, natural daylight, and effortless service.</p>
+      <div class="grid grid-cols-3 gap-4 pt-4 border-t border-light-outline-variant">
+        <div><div class="font-headline text-headline-md text-light-primary">20</div><div class="text-body-sm text-light-on-surface-variant">Suites &amp; Rooms</div></div>
+        <div><div class="font-headline text-headline-md text-light-primary">24/7</div><div class="text-body-sm text-light-on-surface-variant">Concierge &amp; Dining</div></div>
+        <div><div class="font-headline text-headline-md text-light-primary">4.9★</div><div class="text-body-sm text-light-on-surface-variant">Guest Satisfaction</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-14 bg-light-surface-container-low border-t border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <div class="flex flex-col gap-4 order-2 lg:order-1">
+      <span class="text-label-md uppercase tracking-widest text-light-secondary">The Arrival Experience</span>
+      <h2 class="font-headline text-headline-lg text-light-on-surface">Sunlit Lobby &amp; Private Concierge</h2>
+      <p class="text-body-md text-light-on-surface-variant">Whether arriving for diplomatic travel, family celebrations, or a peaceful Nile retreat, our front office, housekeeping, and culinary teams coordinate seamlessly through one unified operations platform.</p>
+      <div class="flex gap-3 pt-2">
+        <a href="/booking" class="px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary text-label-lg">Reserve a Stay</a>
+        <a href="/contact" class="px-5 py-2.5 rounded-sm border border-light-primary text-light-primary text-label-lg">Contact Concierge</a>
+      </div>
+    </div>
+    <div class="overflow-hidden rounded-md border border-light-outline-variant order-1 lg:order-2">
+      <img src="/static/images/lobby.jpg" alt="VELORA Sunlit Lobby" class="w-full aspect-[4/3] object-cover">
+    </div>
+  </div>
+</section>
+{% endblock %}

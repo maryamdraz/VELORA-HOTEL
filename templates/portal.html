@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELORA Operations Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#163d2d;--green2:#24573e;--gold:#b89352;--paper:#f7f5f0;--line:#e3e1db;--muted:#778078;--ink:#1c2821;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Poppins,Arial,sans-serif;font-size:13px}
+    .app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+    .sidebar{background:#122f24;color:#f8f5ef;padding:27px 18px;display:flex;flex-direction:column}
+    .logo{font:600 28px 'Playfair Display',serif;letter-spacing:3px;padding:0 13px}
+    .tag{font-size:9px;color:#c6b58e;letter-spacing:2px;text-transform:uppercase;padding:2px 13px 27px}
+    .side-label{font-size:9px;color:#9fb4a7;text-transform:uppercase;letter-spacing:1.5px;padding:16px 13px 8px}
+    .nav button{width:100%;border:0;background:transparent;color:#d9e2dc;text-align:left;padding:12px 13px;border-radius:3px;font:400 12px Poppins;cursor:pointer;margin:2px 0;transition:background .15s}
+    .nav button:hover,.nav button.active{background:#ffffff16;color:#fff}.nav button.active{border-left:3px solid var(--gold)}
+    .side-bottom{margin-top:auto;padding:20px 13px;color:#aebcb3;font-size:11px;line-height:1.8}
+    .main{min-width:0}
+    .topbar{height:78px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:12px}
+    .crumb{color:var(--muted);font-size:11px}
+    .user{display:flex;align-items:center;gap:12px}
+    .avatar{width:35px;height:35px;border-radius:50%;background:#e7ede8;color:var(--green);display:grid;place-items:center;font-weight:600}
+    .user strong{display:block;font-size:11px}.user small{color:var(--muted);font-size:10px}
+    .logout{padding:9px 13px;border:1px solid var(--line);background:white;color:#566258;font:11px Poppins;cursor:pointer}
+    .content{padding:30px 34px 50px;max-width:1500px;margin:auto}
+    .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:25px;flex-wrap:wrap}
+    .eyebrow{font-size:10px;color:#98763b;letter-spacing:1.8px;text-transform:uppercase;font-weight:600}
+    .page-head h1{font:600 29px 'Playfair Display',serif;margin:6px 0 4px}.page-head p{color:var(--muted);margin:0;font-size:12px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+    .stat,.panel{background:white;border:1px solid var(--line);border-radius:4px}
+    .stat{padding:19px 20px}.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+    .stat-value{font:600 27px 'Playfair Display',serif;color:var(--green);margin:9px 0 2px}.stat-note{font-size:10px;color:#879087}
+    .panel{padding:21px;margin-bottom:20px}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;flex-wrap:wrap}
+    .panel h2{font:600 18px 'Playfair Display',serif;margin:0}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;white-space:nowrap}
+    th{text-align:left;color:#788178;font-size:9px;letter-spacing:.8px;text-transform:uppercase;padding:11px 10px;border-bottom:1px solid var(--line);font-weight:600}
+    td{padding:13px 10px;border-bottom:1px solid #efeee9;font-size:11px}tr:last-child td{border-bottom:0}
+    .pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#edf3ee;color:#28573c;font-size:9px;text-transform:capitalize}
+    .pill.warn{background:#fff4df;color:#956514}.pill.danger{background:#fff0ee;color:#a13c30}.pill.neutral{background:#f0f1ee;color:#687168}
+    .select,.action,.field{border:1px solid var(--line);border-radius:3px;background:white;padding:7px 9px;font:11px Poppins;color:#47534a}
+    .action{cursor:pointer;background:#173f2e;color:white;border-color:#173f2e;padding:8px 12px}
+    .action:hover{background:#285b41}.action.light{background:white;color:#34483b}.action.danger{background:#a13c30;border-color:#a13c30;color:white}
+    .action:disabled{opacity:.5;cursor:not-allowed}
+    .empty{padding:28px;text-align:center;color:var(--muted)}
+    .notice{background:#eef5ef;border:1px solid #d7e5d9;padding:12px 15px;margin-bottom:17px;color:#28573c;border-radius:3px}
+    .notice.error{background:#fff0ee;border-color:#f1ceca;color:#a13c30}
+    .loading{color:var(--muted);padding:22px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .search{padding:9px 11px;border:1px solid var(--line);font:11px Poppins;min-width:220px}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end}
+    .form-grid label{display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase}
+    .hidden{display:none!important}.mobile-menu{display:none;border:1px solid var(--line);background:white;padding:7px 10px;font:11px Poppins;cursor:pointer}
+    @media(max-width:980px){.app{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:24px 20px}}
+    @media(max-width:700px){.app{display:block}.sidebar{display:none;position:fixed;inset:0 auto 0 0;width:240px;z-index:50}.sidebar.open{display:flex}.mobile-menu{display:inline-block}.topbar{height:auto;min-height:70px;padding:15px 18px}.content{padding:22px 14px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:23px}.search{min-width:0;width:100%}.user small{display:none}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">VELORA</div><div class="tag">Hotel operations</div>
+      <div class="side-label">Workspace</div>
+      <nav class="nav" id="side-nav">
+        <button class="active" data-view="overview">◈ &nbsp; Overview</button>
+        {% if role in ['admin','management','reception','accounting'] %}<button data-view="reservations">▤ &nbsp; Reservations</button>{% endif %}
+        {% if role in ['admin','management','reception','housekeeping'] %}<button data-view="rooms">▦ &nbsp; Room management</button>{% endif %}
+        {% if role in ['admin','management','accounting'] %}<button data-view="payments">＄ &nbsp; Payments</button>{% endif %}
+        {% if role in ['admin','management'] %}<button data-view="staff">♙ &nbsp; Employees</button>{% endif %}
+        {% if role in ['admin','management','restaurant'] %}<button data-view="orders">♨ &nbsp; Restaurant &amp; menu</button>{% endif %}
+        {% if role in ['admin','management','reception'] %}<button data-view="inquiries">✉ &nbsp; Contact inquiries</button>{% endif %}
+      </nav>
+      <div class="side-bottom">VELORA · Mansoura, Egypt<br><a href="/" style="color:#d0b77e;text-decoration:none">← Public website</a></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="mobile-menu" id="mobile-toggle" type="button">☰ Menu</button>
+          <div class="crumb">VELORA / <span id="crumb-current">Overview</span></div>
+        </div>
+        <div class="user"><div class="avatar">{{ user.name[:1]|upper }}</div><div><strong>{{ user.name }}</strong><small>{{ user.role_label }}</small></div><form method="post" action="/logout"><button class="logout" type="submit">Sign out</button></form></div>
+      </header>
+      <div class="content">
+        <div id="notice" class="notice hidden"></div>
+
+        <!-- Overview -->
+        <section id="view-overview" class="view">
+          <div class="page-head"><div><div class="eyebrow">Hotel at a glance</div><h1>Good day, {{ user.name.split(' ')[0] }}.</h1><p>Live operational overview for VELORA Hotel &amp; Resort.</p></div><div class="crumb" id="today-label"></div></div>
+          <div class="stats" id="stats-grid"><div class="loading">Loading hotel data...</div></div>
+          <div class="panel"><div class="panel-head"><h2>Quick actions</h2></div><div class="toolbar">
+            {% if role in ['admin','management','reception'] %}<button class="action" data-jump="reservations">View reservations</button>{% endif %}
+            {% if role in ['admin','management','reception','housekeeping'] %}<button class="action light" data-jump="rooms">Manage rooms</button>{% endif %}
+            {% if role in ['admin','management','accounting'] %}<button class="action light" data-jump="payments">Review payments</button>{% endif %}
+            {% if role in ['admin','management','restaurant'] %}<button class="action light" data-jump="orders">Restaurant &amp; orders</button>{% endif %}
+            {% if role in ['admin','management'] %}<button class="action light" data-jump="staff">Manage employees</button>{% endif %}
+            {% if role in ['admin','management','reception'] %}<button class="action light" data-jump="inquiries">Contact inquiries</button>{% endif %}
+          </div></div>
+        </section>
+
+        <!-- Reservations -->
+        <section id="view-reservations" class="view hidden">
+          <div class="page-head"><div><div class="eyebrow">Front office</div><h1>Reservations</h1><p>Search guest bookings and synchronize check-in/check-out with Housekeeping.</p></div><input class="search" id="reservation-search" placeholder="Search booking, guest, or room..."></div>
+          <div class="panel"><div class="panel-head"><h2>All reservations</h2><span class="crumb" id="reservation-count"></span></div><div class="table-wrap" id="reservations-table"><div class="loading">Loading reservations...</div></div></div>
+        </section>
+
+        <!-- Rooms -->
+        <section id="view-rooms" class="view hidden">
+          <div class="page-head"><div><div class="eyebrow">Accommodation inventory</div><h1>Room management</h1><p>Monitor room status and manage rooms &amp; nightly rates.</p></div></div>
+          {% if role in ['admin','management'] %}
+          <div class="panel">
+            <div class="panel-head"><h2>Add new room / Bulk category rate</h2></div>
+            <form id="add-room-form" class="form-grid" style="margin-bottom:16px">
+              <label>Room # <input class="field" id="rm-num" required placeholder="e.g. 201"></label>
+              <label>Category <input class="field" id="rm-type" required placeholder="Deluxe Room" list="room-type-list"></label>
+              <label>Rate ($) <input class="field" id="rm-rate" type="number" min="1" step="0.01" required placeholder="240"></label>
+              <label>Capacity <input class="field" id="rm-cap" type="number" min="1" max="10" required placeholder="2"></label>
+              <label>Notes <input class="field" id="rm-notes" placeholder="Optional"></label>
+              <button class="action" type="submit">+ Add Room</button>
+            </form>
+            <datalist id="room-type-list"><option value="Deluxe Room"><option value="Superior Room"><option value="Executive Suite"><option value="Presidential Suite"><option value="Family Room"></datalist>
+            <form id="bulk-rate-form" class="toolbar" style="border-top:1px solid var(--line);padding-top:14px">
+              <span class="crumb">Bulk price update:</span>
+              <select class="select" id="bulk-type"><option value="Deluxe Room">Deluxe Room</option><option value="Superior Room">Superior Room</option><option value="Executive Suite">Executive Suite</option><option value="Presidential Suite">Presidential Suite</option><option value="Family Room">Family Room</option></select>
+              <input class="field" id="bulk-rate" type="number" min="1" step="0.01" placeholder="New rate ($)" required style="width:130px">
+              <button class="action light" type="submit">Update Category Rate</button>
+            </form>
+          </div>
+          {% endif %}
+          <div class="panel"><div class="panel-head"><h2>Room inventory &amp; housekeeping</h2><span class="crumb" id="room-count"></span></div><div class="table-wrap" id="rooms-table"><div class="loading">Loading rooms...</div></div></div>
+        </section>
+
+        <!-- Payments -->
+        <section id="view-payments" class="view hidden">
+          <div class="page-head"><div><div class="eyebrow">Finance</div><h1>Payments</h1><p>Record and synchronize payment status with Accounting.</p></div></div>
+          <div class="panel"><div class="panel-head"><h2>Reservation payment ledger</h2></div><div class="table-wrap" id="payments-table"><div class="loading">Loading payments...</div></div></div>
+        </section>
+
+        <!-- Staff -->
+        <section id="view-staff" class="view hidden">
+          <div class="page-head"><div><div class="eyebrow">People &amp; access</div><h1>Employees</h1><p>Create, edit, activate/deactivate, or remove staff accounts.</p></div></div>
+          <div class="panel">
+            <div class="panel-head"><h2>Add employee account</h2></div>
+            <form id="add-staff-form" class="form-grid">
+              <label>Full Name <input class="field" id="st-name" required placeholder="Full name"></label>
+              <label>Email <input class="field" id="st-email" type="email" required placeholder="name@velora.local"></label>
+              <label>Role <select class="select" id="st-role"><option value="reception">Reception</option><option value="housekeeping">Housekeeping</option><option value="accounting">Accounting</option><option value="restaurant">Restaurant</option><option value="management">Management</option><option value="admin">Administrator</option></select></label>
+              <label>Password <input class="field" id="st-pass" type="password" minlength="6" required placeholder="Min 6 chars"></label>
+              <button class="action" type="submit">+ Add Employee</button>
+            </form>
+          </div>
+          <div class="panel"><div class="panel-head"><h2>Staff directory</h2></div><div class="table-wrap" id="staff-table"><div class="loading">Loading employees...</div></div></div>
+        </section>
+
+        <!-- Restaurant Orders & Menu -->
+        <section id="view-orders" class="view hidden">
+          <div class="page-head"><div><div class="eyebrow">Food &amp; beverage</div><h1>Restaurant &amp; Menu</h1><p>Create in-room dining orders, track kitchen progress, and manage menu items.</p></div></div>
+          <div class="panel">
+            <div class="panel-head"><h2>Create restaurant order</h2></div>
+            <form id="add-order-form" class="form-grid">
+              <label>Guest Name <input class="field" id="ord-guest" required placeholder="Guest full name"></label>
+              <label>Room # <input class="field" id="ord-room" required placeholder="e.g. 108"></label>
+              <label>Menu Item <select class="select" id="ord-menu"></select></label>
+              <label>Qty <input class="field" id="ord-qty" type="number" min="1" max="20" value="1" required></label>
+              <button class="action" type="submit">+ Create Order</button>
+            </form>
+          </div>
+          <div class="panel"><div class="panel-head"><h2>Active and recent orders</h2></div><div class="table-wrap" id="orders-table"><div class="loading">Loading restaurant orders...</div></div></div>
+          <div class="panel">
+            <div class="panel-head"><h2>Restaurant menu</h2></div>
+            <form id="add-menu-form" class="form-grid" style="margin-bottom:14px">
+              <label>Item Name <input class="field" id="mn-name" required placeholder="Dish name"></label>
+              <label>Category <select class="select" id="mn-cat"><option>Breakfast</option><option>Starters</option><option selected>Mains</option><option>Desserts</option><option>Beverages</option></select></label>
+              <label>Price ($) <input class="field" id="mn-price" type="number" min="1" step="0.01" required placeholder="24.00"></label>
+              <label>Description <input class="field" id="mn-desc" placeholder="Short description"></label>
+              <button class="action light" type="submit">+ Add Menu Item</button>
+            </form>
+            <div class="table-wrap" id="menu-table"><div class="loading">Loading menu...</div></div>
+          </div>
+        </section>
+
+        <!-- Contact Inquiries -->
+        <section id="view-inquiries" class="view hidden">
+          <div class="page-head"><div><div class="eyebrow">Guest relations</div><h1>Contact inquiries</h1><p>Messages submitted through the public Contact page.</p></div></div>
+          <div class="panel"><div class="panel-head"><h2>Inbox</h2></div><div class="table-wrap" id="inquiries-table"><div class="loading">Loading inquiries...</div></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+<script>
+  const ROLE = {{ role|tojson }};
+  const labels = {overview:'Overview',reservations:'Reservations',rooms:'Room management',payments:'Payments',staff:'Employees',orders:'Restaurant & menu',inquiries:'Contact inquiries'};
+  const allowed = new Set([...document.querySelectorAll('[data-view]')].map(b=>b.dataset.view).concat('overview'));
+  const notice = document.getElementById('notice');
+  document.getElementById('mobile-toggle')?.addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+  function message(text,isError=false){notice.textContent=text;notice.className='notice'+(isError?' error':'');notice.classList.remove('hidden');window.clearTimeout(window.__noticeTimer);window.__noticeTimer=setTimeout(()=>notice.classList.add('hidden'),4500)}
+  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function money(v){return '$'+Number(v||0).toFixed(2)}
+  async function api(url,options={}){const res=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});let data={};try{data=await res.json()}catch{}if(!res.ok)throw new Error(data.error||'Request failed');return data}
+
+  function showView(name){
+    if(!allowed.has(name)){message('Your department account does not have access to this section.',true);return}
+    document.getElementById('sidebar').classList.remove('open');
+    document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));
+    document.getElementById('view-'+name)?.classList.remove('hidden');
+    document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+    document.getElementById('crumb-current').textContent=labels[name]||name;
+    const loaders={overview:loadOverview,reservations:loadReservations,rooms:loadRooms,payments:loadPayments,staff:loadStaff,orders:loadOrders,inquiries:loadInquiries};
+    loaders[name]?.();
+  }
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+  document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.jump)));
+  document.getElementById('today-label').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  async function loadOverview(){
+    try{
+      const d=await api('/api/dashboard');
+      const items=[
+        ['Active reservations',d.active_bookings,'Confirmed and checked-in'],
+        ['Clean rooms',`${d.clean_rooms} / ${d.total_rooms}`,'Ready for check-in'],
+        ['Today check-ins',d.today_checkins,'Scheduled for today'],
+        ['Today check-outs',d.today_checkouts,'Scheduled for today'],
+        ['Occupied rooms',d.occupied_rooms,'Currently checked-in'],
+        ['Paid revenue',money(d.revenue),'Recorded payments'],
+        ['Pending payments',d.pending_payments,'Awaiting payment'],
+        ['New inquiries',d.new_inquiries,'Contact messages']
+      ];
+      document.getElementById('stats-grid').innerHTML=items.map(([label,value,note])=>`<div class="stat"><div class="stat-label">${esc(label)}</div><div class="stat-value">${esc(value)}</div><div class="stat-note">${esc(note)}</div></div>`).join('');
+    }catch(e){message(e.message,true)}
+  }
+
+  async function loadReservations(){
+    const el=document.getElementById('reservations-table');el.innerHTML='<div class="loading">Loading reservations...</div>';
+    try{const rows=await api('/api/reservations');document.getElementById('reservation-count').textContent=rows.length+' record(s)';renderReservations(rows)}
+    catch(e){el.innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+  }
+  function renderReservations(rows){
+    const el=document.getElementById('reservations-table');
+    if(!rows.length){el.innerHTML='<div class="empty">No reservations yet.</div>';return}
+    const canEdit=['admin','management','reception'].includes(ROLE);
+    el.innerHTML=`<table><thead><tr><th>Booking ID</th><th>Guest</th><th>Room</th><th>Stay</th><th>Total</th><th>Status</th>${canEdit?'<th>Update</th>':''}</tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${esc(r.booking_ref)}</strong></td><td>${esc(r.guest_name)}<br><span style="color:#899189">${esc(r.email)}</span></td><td>${esc(r.room_type)}<br><span style="color:#899189">Room ${esc(r.room_number)} (${esc(r.room_status)})</span></td><td>${esc(r.check_in)} → ${esc(r.check_out)}</td><td>${money(r.total_price)}<br><span class="pill ${r.payment_status==='paid'?'':'warn'}">${esc(r.payment_status)}</span></td><td><span class="pill ${r.status==='cancelled'?'danger':(r.status==='checked_out'?'neutral':'')}">${esc(r.status.replace('_',' '))}</span></td>${canEdit?`<td><select class="select status-change" data-id="${r.id}">${['pending','confirmed','checked_in','checked_out','cancelled'].map(s=>`<option value="${s}" ${r.status===s?'selected':''}>${s.replace('_',' ')}</option>`).join('')}</select> <button class="action save-res" data-id="${r.id}">Save</button></td>`:''}</tr>`).join('')}</tbody></table>`;
+    el.querySelectorAll('.save-res').forEach(btn=>btn.addEventListener('click',async()=>{
+      const sel=el.querySelector(`.status-change[data-id="${btn.dataset.id}"]`);
+      try{await api(`/api/reservations/${btn.dataset.id}/status`,{method:'PATCH',body:JSON.stringify({status:sel.value})});message('Reservation status updated.');loadReservations();loadOverview()}
+      catch(e){message(e.message,true)}
+    }));
+  }
+  document.getElementById('reservation-search')?.addEventListener('input',async e=>{const q=e.target.value.toLowerCase();try{const rows=await api('/api/reservations');renderReservations(rows.filter(r=>[r.booking_ref,r.guest_name,r.room_number,r.room_type,r.email].join(' ').toLowerCase().includes(q)))}catch{}});
+
+  async function loadRooms(){
+    const el=document.getElementById('rooms-table');el.innerHTML='<div class="loading">Loading rooms...</div>';
+    try{
+      const rows=await api('/api/rooms');
+      document.getElementById('room-count').textContent=rows.length+' room(s)';
+      const canHK=['admin','management','housekeeping'].includes(ROLE);
+      const isAdmin=['admin','management'].includes(ROLE);
+      el.innerHTML=`<table><thead><tr><th>Room</th><th>Category</th><th>Cap</th><th>Rate</th><th>Guest</th><th>Status</th>${canHK?'<th>Housekeeping</th>':''}${isAdmin?'<th>Admin Edit</th>':''}</tr></thead><tbody>${rows.map(r=>`<tr>
+        <td><strong>${esc(r.room_number)}</strong></td>
+        <td>${isAdmin?`<input class="field er-type" data-id="${r.id}" value="${esc(r.room_type)}" style="width:130px">`:esc(r.room_type)}</td>
+        <td>${isAdmin?`<input class="field er-cap" data-id="${r.id}" type="number" min="1" value="${r.capacity}" style="width:55px">`:r.capacity}</td>
+        <td>${isAdmin?`<input class="field er-rate" data-id="${r.id}" type="number" min="1" step="0.01" value="${r.rate}" style="width:80px">`:money(r.rate)}</td>
+        <td>${esc(r.current_guest||'—')}</td>
+        <td><span class="pill ${r.status==='maintenance'?'danger':r.status==='dirty'?'warn':''}">${esc(r.status)}</span></td>
+        ${canHK?`<td><select class="select room-change" data-id="${r.id}" ${r.status==='occupied'?'disabled':''}>${['clean','dirty','maintenance'].map(s=>`<option value="${s}" ${r.status===s?'selected':''}>${s}</option>`).join('')}</select> <button class="action save-room" data-id="${r.id}" ${r.status==='occupied'?'disabled':''}>Save</button></td>`:''}
+        ${isAdmin?`<td><button class="action light edit-room" data-id="${r.id}" data-num="${esc(r.room_number)}" data-notes="${esc(r.notes||'')}">Update</button> <button class="action danger del-room" data-id="${r.id}">Del</button></td>`:''}
+      </tr>`).join('')}</tbody></table>`;
+      el.querySelectorAll('.save-room').forEach(btn=>btn.addEventListener('click',async()=>{const sel=el.querySelector(`.room-change[data-id="${btn.dataset.id}"]`);try{await api(`/api/rooms/${btn.dataset.id}/status`,{method:'PATCH',body:JSON.stringify({status:sel.value})});message('Room status updated.');loadRooms();loadOverview()}catch(e){message(e.message,true)}}));
+      el.querySelectorAll('.edit-room').forEach(btn=>btn.addEventListener('click',async()=>{const id=btn.dataset.id;try{await api(`/api/rooms/${id}`,{method:'PATCH',body:JSON.stringify({room_number:btn.dataset.num,room_type:el.querySelector(`.er-type[data-id="${id}"]`).value,capacity:Number(el.querySelector(`.er-cap[data-id="${id}"]`).value),rate:Number(el.querySelector(`.er-rate[data-id="${id}"]`).value),notes:btn.dataset.notes})});message('Room details & rate updated.');loadRooms()}catch(e){message(e.message,true)}}));
+      el.querySelectorAll('.del-room').forEach(btn=>btn.addEventListener('click',async()=>{if(!confirm('Delete this room?'))return;try{await api(`/api/rooms/${btn.dataset.id}`,{method:'DELETE'});message('Room deleted.');loadRooms();loadOverview()}catch(e){message(e.message,true)}}));
+    }catch(e){el.innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+  }
+  document.getElementById('add-room-form')?.addEventListener('submit',async e=>{e.preventDefault();try{await api('/api/rooms',{method:'POST',body:JSON.stringify({room_number:document.getElementById('rm-num').value.trim(),room_type:document.getElementById('rm-type').value.trim(),rate:Number(document.getElementById('rm-rate').value),capacity:Number(document.getElementById('rm-cap').value),notes:document.getElementById('rm-notes').value.trim()})});e.target.reset();message('New room added.');loadRooms();loadOverview()}catch(err){message(err.message,true)}});
+  document.getElementById('bulk-rate-form')?.addEventListener('submit',async e=>{e.preventDefault();try{const r=await api('/api/rooms/bulk-rate',{method:'PATCH',body:JSON.stringify({room_type:document.getElementById('bulk-type').value,rate:Number(document.getElementById('bulk-rate').value)})});message(r.message);loadRooms()}catch(err){message(err.message,true)}});
+
+  async function loadPayments(){
+    const el=document.getElementById('payments-table');
+    try{
+      const rows=await api('/api/reservations');
+      if(!rows.length){el.innerHTML='<div class="empty">No reservation payments yet.</div>';return}
+      el.innerHTML=`<table><thead><tr><th>Booking ID</th><th>Guest</th><th>Room</th><th>Total</th><th>Payment status</th><th>Action</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.booking_ref)}</td><td>${esc(r.guest_name)}</td><td>${esc(r.room_type)} · ${esc(r.room_number)}</td><td>${money(r.total_price)}</td><td><span class="pill ${r.payment_status==='paid'?'':'warn'}">${esc(r.payment_status)}</span></td><td><select class="select pay-change" data-id="${r.id}"><option value="paid" ${r.payment_status==='paid'?'selected':''}>Paid</option><option value="unpaid" ${r.payment_status==='unpaid'?'selected':''}>Unpaid</option><option value="refunded" ${r.payment_status==='refunded'?'selected':''}>Refunded</option></select> <button class="action save-pay" data-id="${r.id}">Save</button></td></tr>`).join('')}</tbody></table>`;
+      el.querySelectorAll('.save-pay').forEach(btn=>btn.addEventListener('click',async()=>{const sel=el.querySelector(`.pay-change[data-id="${btn.dataset.id}"]`);try{await api(`/api/reservations/${btn.dataset.id}/payment`,{method:'PATCH',body:JSON.stringify({payment_status:sel.value})});message('Payment record updated.');loadPayments();loadOverview()}catch(e){message(e.message,true)}}));
+    }catch(e){el.innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+  }
+
+  async function loadStaff(){
+    const el=document.getElementById('staff-table');
+    try{
+      const rows=await api('/api/staff');
+      el.innerHTML=`<table><thead><tr><th>Employee</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map(r=>`<tr>
+        <td><input class="field st-n" data-id="${r.id}" value="${esc(r.full_name)}"></td>
+        <td><input class="field st-e" data-id="${r.id}" value="${esc(r.email)}"></td>
+        <td><select class="select st-r" data-id="${r.id}">${['admin','management','reception','housekeeping','accounting','restaurant'].map(rl=>`<option value="${rl}" ${r.role===rl?'selected':''}>${rl}</option>`).join('')}</select></td>
+        <td><select class="select st-a" data-id="${r.id}"><option value="1" ${r.active?'selected':''}>Active</option><option value="0" ${!r.active?'selected':''}>Disabled</option></select></td>
+        <td><button class="action light save-st" data-id="${r.id}">Save</button> <button class="action danger del-st" data-id="${r.id}">Delete</button></td>
+      </tr>`).join('')}</tbody></table>`;
+      el.querySelectorAll('.save-st').forEach(btn=>btn.addEventListener('click',async()=>{const id=btn.dataset.id;try{await api(`/api/staff/${id}`,{method:'PATCH',body:JSON.stringify({full_name:el.querySelector(`.st-n[data-id="${id}"]`).value,email:el.querySelector(`.st-e[data-id="${id}"]`).value,role:el.querySelector(`.st-r[data-id="${id}"]`).value,active:el.querySelector(`.st-a[data-id="${id}"]`).value==='1'})});message('Employee updated.');loadStaff()}catch(e){message(e.message,true)}}));
+      el.querySelectorAll('.del-st').forEach(btn=>btn.addEventListener('click',async()=>{if(!confirm('Delete this employee account?'))return;try{await api(`/api/staff/${btn.dataset.id}`,{method:'DELETE'});message('Employee deleted.');loadStaff()}catch(e){message(e.message,true)}}));
+    }catch(e){el.innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+  }
+  document.getElementById('add-staff-form')?.addEventListener('submit',async e=>{e.preventDefault();try{await api('/api/staff',{method:'POST',body:JSON.stringify({full_name:document.getElementById('st-name').value.trim(),email:document.getElementById('st-email').value.trim(),role:document.getElementById('st-role').value,password:document.getElementById('st-pass').value})});e.target.reset();message('Employee created.');loadStaff()}catch(err){message(err.message,true)}});
+
+  async function loadOrders(){
+    const el=document.getElementById('orders-table');
+    const mel=document.getElementById('menu-table');
+    try{
+      const [rows, menu] = await Promise.all([api('/api/orders'), api('/api/menu')]);
+      const sel=document.getElementById('ord-menu');
+      if(sel) sel.innerHTML=menu.map(m=>`<option value="${m.id}">${esc(m.name)} (${money(m.price)})</option>`).join('');
+      el.innerHTML=`<table><thead><tr><th>Order ID</th><th>Guest</th><th>Room</th><th>Order</th><th>Amount</th><th>Status</th><th>Update</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.order_ref)}</td><td>${esc(r.guest_name)}</td><td>${esc(r.room_number)}</td><td>${esc(r.item_name)}</td><td>${money(r.amount)}</td><td><span class="pill ${r.status==='cancelled'?'danger':''}">${esc(r.status)}</span></td><td><select class="select order-change" data-id="${r.id}">${['received','preparing','ready','delivered','cancelled'].map(s=>`<option value="${s}" ${r.status===s?'selected':''}>${s}</option>`).join('')}</select> <button class="action save-order" data-id="${r.id}">Save</button></td></tr>`).join('')}</tbody></table>`;
+      el.querySelectorAll('.save-order').forEach(btn=>btn.addEventListener('click',async()=>{const s=el.querySelector(`.order-change[data-id="${btn.dataset.id}"]`);try{await api(`/api/orders/${btn.dataset.id}/status`,{method:'PATCH',body:JSON.stringify({status:s.value})});message('Restaurant order updated.');loadOrders()}catch(e){message(e.message,true)}}));
+      mel.innerHTML=`<table><thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Description</th><th>Action</th></tr></thead><tbody>${menu.map(m=>`<tr><td><strong>${esc(m.name)}</strong></td><td>${esc(m.category)}</td><td>${money(m.price)}</td><td>${esc(m.description)}</td><td><button class="action danger del-menu" data-id="${m.id}">Remove</button></td></tr>`).join('')}</tbody></table>`;
+      mel.querySelectorAll('.del-menu').forEach(btn=>btn.addEventListener('click',async()=>{try{await api(`/api/menu/${btn.dataset.id}`,{method:'DELETE'});message('Menu item removed.');loadOrders()}catch(e){message(e.message,true)}}));
+    }catch(e){el.innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+  }
+  document.getElementById('add-order-form')?.addEventListener('submit',async e=>{e.preventDefault();try{const r=await api('/api/orders',{method:'POST',body:JSON.stringify({guest_name:document.getElementById('ord-guest').value.trim(),room_number:document.getElementById('ord-room').value.trim(),menu_item_id:Number(document.getElementById('ord-menu').value),quantity:Number(document.getElementById('ord-qty').value)})});e.target.reset();message(`Order ${r.order_ref} created (${money(r.amount)}).`);loadOrders()}catch(err){message(err.message,true)}});
+  document.getElementById('add-menu-form')?.addEventListener('submit',async e=>{e.preventDefault();try{await api('/api/menu',{method:'POST',body:JSON.stringify({name:document.getElementById('mn-name').value.trim(),category:document.getElementById('mn-cat').value,price:Number(document.getElementById('mn-price').value),description:document.getElementById('mn-desc').value.trim()})});e.target.reset();message('Menu item added.');loadOrders()}catch(err){message(err.message,true)}});
+
+  async function loadInquiries(){
+    const el=document.getElementById('inquiries-table');el.innerHTML='<div class="loading">Loading inquiries...</div>';
+    try{
+      const rows=await api('/api/contact');
+      if(!rows.length){el.innerHTML='<div class="empty">No contact inquiries yet.</div>';return}
+      el.innerHTML=`<table><thead><tr><th>Date</th><th>Name</th><th>Contact</th><th>Subject</th><th>Message</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.created_at)}</td><td><strong>${esc(r.name)}</strong></td><td>${esc(r.email)}<br><span style="color:#899189">${esc(r.phone)}</span></td><td>${esc(r.subject)}</td><td style="white-space:normal;min-width:220px">${esc(r.message)}</td><td><span class="pill ${r.status==='new'?'warn':''}">${esc(r.status)}</span></td><td><button class="action light toggle-inq" data-id="${r.id}" data-next="${r.status==='new'?'resolved':'new'}">${r.status==='new'?'Mark Resolved':'Reopen'}</button></td></tr>`).join('')}</tbody></table>`;
+      el.querySelectorAll('.toggle-inq').forEach(btn=>btn.addEventListener('click',async()=>{try{await api(`/api/contact/${btn.dataset.id}`,{method:'PATCH',body:JSON.stringify({status:btn.dataset.next})});message('Inquiry updated.');loadInquiries();loadOverview()}catch(e){message(e.message,true)}}));
+    }catch(e){el.innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+  }
+
+  showView('overview');
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+{% extends "_base.html" %}
+{% block title %}Guest Dashboard | VELORA Mansoura{% endblock %}
+{% block content %}
+<section class="bg-light-primary text-light-on-primary py-14">
+  <div class="max-w-7xl mx-auto px-gutter-lg flex flex-wrap items-end justify-between gap-4">
+    <div class="flex flex-col gap-2">
+      <span class="text-label-md uppercase tracking-widest text-gold-soft">Guest Portal</span>
+      <h1 class="font-headline text-display-lg-mobile md:text-display-lg">My Bookings &amp; In-Room Dining</h1>
+      <p class="text-body-lg text-light-on-primary-container max-w-2xl">View your current and past reservations, manage upcoming stays, and order from Al-Nile Dining directly to your suite.</p>
+    </div>
+    <button id="guest-logout-btn" {{ '' if guest else 'hidden' }} type="button" class="px-4 py-2 rounded-sm border border-gold-soft text-gold-soft text-label-lg hover:bg-white/10">Sign Out</button>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="max-w-7xl mx-auto px-gutter-lg">
+    <div id="guest-login-card" {{ 'hidden' if guest else '' }} class="max-w-lg mx-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 md:p-8">
+      <h2 class="font-headline text-headline-sm mb-2">Access Your Reservation History</h2>
+      <p class="text-body-sm text-light-on-surface-variant mb-5">Enter the email address and any booking reference (e.g. <code>VLR-XXXXXX</code>) from your reservation.</p>
+      <form id="guest-lookup-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">Email Address</span>
+          <input id="gl-email" type="email" required placeholder="guest@example.com" class="px-3.5 py-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">Booking Reference</span>
+          <input id="gl-ref" type="text" required placeholder="VLR-XXXXXX" class="px-3.5 py-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md uppercase">
+        </label>
+        <button type="submit" class="w-full py-3 rounded-sm bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container">View My Bookings</button>
+      </form>
+    </div>
+
+    <div id="guest-dashboard" {{ '' if guest else 'hidden' }} class="flex flex-col gap-8">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="font-headline text-headline-sm">Reservations for <span id="gd-name">{{ guest.name if guest else '' }}</span></h2>
+            <p class="text-body-sm text-light-on-surface-variant" id="gd-email">{{ guest.email if guest else '' }}</p>
+          </div>
+          <a href="/booking" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary text-label-lg">+ New Booking</a>
+        </div>
+        <div id="gd-reservations" class="overflow-x-auto text-body-sm">Loading reservations...</div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6">
+          <h2 class="font-headline text-headline-sm mb-3">Order In-Room Dining</h2>
+          <form id="guest-order-form" class="flex flex-col gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="text-label-md">Room Number</span>
+              <input id="go-room" type="text" required placeholder="e.g. 101" class="px-3 py-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-label-md">Menu Item</span>
+              <select id="go-item" required class="px-3 py-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+                {% for m in menu_items %}
+                <option value="{{ m.id }}">{{ m.name }} (${{ "%.2f"|format(m.price) }})</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-label-md">Quantity</span>
+              <input id="go-qty" type="number" min="1" max="10" value="1" required class="px-3 py-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+            </label>
+            <button type="submit" class="mt-2 py-2.5 rounded-sm bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container">Place Room Service Order</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6">
+          <h2 class="font-headline text-headline-sm mb-3">My Restaurant Orders</h2>
+          <div id="gd-orders" class="overflow-x-auto text-body-sm">Loading orders...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  async function loadGuestData() {
+    try {
+      const res = await fetch('/api/guest/reservations');
+      if (!res.ok) return;
+      const data = await res.json();
+      document.getElementById('guest-login-card').setAttribute('hidden', '');
+      document.getElementById('guest-dashboard').removeAttribute('hidden');
+      document.getElementById('guest-logout-btn').removeAttribute('hidden');
+      document.getElementById('gd-name').textContent = data.guest.name;
+      document.getElementById('gd-email').textContent = data.guest.email;
+      const activeRes = data.reservations.find(r => r.status === 'checked_in' || r.status === 'confirmed');
+      if (activeRes && !document.getElementById('go-room').value) {
+        document.getElementById('go-room').value = activeRes.room_number;
+      }
+
+      const rBox = document.getElementById('gd-reservations');
+      if (!data.reservations.length) {
+        rBox.innerHTML = '<p class="text-light-on-surface-variant py-4">No reservations found.</p>';
+      } else {
+        rBox.innerHTML = `<table class="w-full text-left border-collapse"><thead><tr class="border-b border-light-outline-variant text-label-sm uppercase text-light-outline"><th class="py-2 pr-4">Reference</th><th class="py-2 pr-4">Room</th><th class="py-2 pr-4">Dates</th><th class="py-2 pr-4">Total</th><th class="py-2 pr-4">Status</th><th class="py-2 pr-4">Payment</th><th class="py-2">Action</th></tr></thead><tbody>${
+          data.reservations.map(r => `<tr class="border-b border-light-outline-variant/50"><td class="py-3 pr-4 font-medium">${escapeHtml(r.booking_ref)}</td><td class="py-3 pr-4">${escapeHtml(r.room_type)} · Rm ${escapeHtml(r.room_number)}</td><td class="py-3 pr-4">${escapeHtml(r.check_in)} → ${escapeHtml(r.check_out)}</td><td class="py-3 pr-4">$${Number(r.total_price).toFixed(2)}</td><td class="py-3 pr-4 capitalize">${escapeHtml(r.status.replace('_',' '))}</td><td class="py-3 pr-4 capitalize">${escapeHtml(r.payment_status)}</td><td class="py-3">${['pending','confirmed'].includes(r.status)?`<button type="button" data-cancel="${r.id}" class="px-3 py-1 rounded-sm border border-red-300 text-light-error text-label-sm hover:bg-red-50">Cancel</button>`:'—'}</td></tr>`).join('')
+        }</tbody></table>`;
+        rBox.querySelectorAll('[data-cancel]').forEach(btn => btn.addEventListener('click', async () => {
+          const cr = await fetch(`/api/guest/reservations/${btn.dataset.cancel}/cancel`, {method:'PATCH'});
+          const cd = await cr.json();
+          if (!cr.ok) { openToast('Error', cd.error, true); return; }
+          openToast('Cancelled', cd.message);
+          loadGuestData();
+        }));
+      }
+
+      const oBox = document.getElementById('gd-orders');
+      if (!data.orders.length) {
+        oBox.innerHTML = '<p class="text-light-on-surface-variant py-4">No room service orders placed yet.</p>';
+      } else {
+        oBox.innerHTML = `<table class="w-full text-left border-collapse"><thead><tr class="border-b border-light-outline-variant text-label-sm uppercase text-light-outline"><th class="py-2 pr-3">Order</th><th class="py-2 pr-3">Room</th><th class="py-2 pr-3">Item</th><th class="py-2 pr-3">Amount</th><th class="py-2">Status</th></tr></thead><tbody>${
+          data.orders.map(o => `<tr class="border-b border-light-outline-variant/50"><td class="py-2.5 pr-3 font-medium">${escapeHtml(o.order_ref)}</td><td class="py-2.5 pr-3">${escapeHtml(o.room_number)}</td><td class="py-2.5 pr-3">${escapeHtml(o.item_name)}</td><td class="py-2.5 pr-3">$${Number(o.amount).toFixed(2)}</td><td class="py-2.5 capitalize">${escapeHtml(o.status)}</td></tr>`).join('')
+        }</tbody></table>`;
+      }
+    } catch {}
+  }
+
+  document.getElementById('guest-lookup-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const res = await fetch('/api/guest/lookup', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          email: document.getElementById('gl-email').value.trim(),
+          booking_ref: document.getElementById('gl-ref').value.trim(),
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Lookup failed.');
+      openToast('Welcome Back', `Signed in as ${data.guest.name}`);
+      loadGuestData();
+    } catch (err) { openToast('Not Found', err.message, true); }
+  });
+
+  document.getElementById('guest-logout-btn').addEventListener('click', async () => {
+    await fetch('/api/guest/logout', {method:'POST'});
+    document.getElementById('guest-dashboard').setAttribute('hidden', '');
+    document.getElementById('guest-logout-btn').setAttribute('hidden', '');
+    document.getElementById('guest-login-card').removeAttribute('hidden');
+  });
+
+  document.getElementById('guest-order-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          room_number: document.getElementById('go-room').value.trim(),
+          menu_item_id: Number(document.getElementById('go-item').value),
+          quantity: Number(document.getElementById('go-qty').value),
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not place order.');
+      openToast('Order Placed', `Order ${data.order_ref} ($${data.amount.toFixed(2)}) sent to kitchen.`);
+      loadGuestData();
+    } catch (err) { openToast('Order Error', err.message, true); }
+  });
+
+  {% if guest %}loadGuestData();{% endif %}
+</script>
+{% endblock %}

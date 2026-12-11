@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff Portal Login | VELORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f8f5ef;color:#1c2922;font-family:Poppins,Arial,sans-serif;display:grid;place-items:center;padding:24px}
+    .shell{width:min(100%,980px);min-height:600px;display:grid;grid-template-columns:1.05fr .95fr;background:#fff;border:1px solid #e4dfd5;box-shadow:0 24px 70px #1f2d2417;overflow:hidden}
+    .visual{position:relative;background:linear-gradient(0deg,#09261ed9,#09261e38),url('/static/images/login-room.jpg') center/cover;display:flex;align-items:end;padding:48px;color:white}
+    .visual h1{font:600 42px/1.15 'Playfair Display',serif;margin:0 0 12px}.visual p{max-width:360px;color:#f5eee2;line-height:1.8;margin:0}
+    .panel{padding:54px 48px;display:flex;flex-direction:column;justify-content:center}.brand{font:600 28px 'Playfair Display',serif;letter-spacing:3px;color:#153e2c}.kicker{text-transform:uppercase;letter-spacing:2px;color:#98763b;font-size:11px;font-weight:600;margin:28px 0 10px}.panel h2{font:600 32px 'Playfair Display',serif;margin:0 0 8px}.muted{color:#778078;font-size:13px;line-height:1.7;margin:0 0 26px}
+    label{font-size:12px;font-weight:600;display:block;margin:15px 0 7px}input{width:100%;padding:14px 15px;border:1px solid #d8ded8;background:#fcfbf8;font:14px Poppins;border-radius:3px;outline:none}input:focus{border-color:#1c5037;box-shadow:0 0 0 3px #1c503714}.submit{width:100%;margin-top:24px;background:#153e2c;border:0;color:white;padding:15px;font:500 13px Poppins;letter-spacing:.5px;cursor:pointer}.submit:hover{background:#24563e}.error{padding:11px 13px;background:#fff0ee;border:1px solid #f2c8c2;color:#a12b20;font-size:12px;margin:15px 0 0}.demo{margin-top:26px;padding:15px;background:#f6f4ee;border:1px solid #e9e4d9;font-size:11px;color:#69736c;line-height:1.7}.demo strong{display:block;color:#24372c;font-size:12px;margin-bottom:5px}.home{color:#6c766e;text-decoration:none;font-size:12px;margin-top:22px}.home:hover{color:#153e2c}
+    @media(max-width:760px){.shell{grid-template-columns:1fr}.visual{min-height:220px;padding:28px}.visual h1{font-size:32px}.panel{padding:34px 26px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="visual"><div><h1>Welcome to VELORA</h1><p>One connected workspace for hotel operations, guest services, and team coordination.</p></div></section>
+    <section class="panel">
+      <div class="brand">VELORA</div>
+      <div class="kicker">Team access</div>
+      <h2>Sign in to your portal</h2>
+      <p class="muted">Use your assigned employee account to access the tools available for your department.</p>
+      <form method="post" action="/login">
+        <input type="hidden" name="next" value="{{ next_url|e }}">
+        <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="username" placeholder="name@velora.local" required>
+        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+        <button class="submit" type="submit">SIGN IN</button>
+      </form>
+      <div class="demo"><strong>Demo accounts for this university project</strong>
+        Administrator: admin@velora.local / Velora@2026<br>
+        Manager: manager@velora.local / Manager@123<br>
+        Reception: reception@velora.local / Reception@123<br>
+        Housekeeping: housekeeping@velora.local / House@123<br>
+        Accounting: accounting@velora.local / Accounts@123<br>
+        Restaurant: restaurant@velora.local / Restaurant@123
+      </div>
+      <a class="home" href="/">← Back to public hotel website</a>
+    </section>
+  </main>
+</body>
+</html>

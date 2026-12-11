@@ -1,0 +1,877 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELORA — Luxury Hotel &amp; Resort | Mansoura, Egypt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#B89352',
+        'gold-soft': '#E9C07B',
+        'champagne': '#F3EDE2',
+        'success': '#1E5631',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#032517',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B3B2B',
+        'light-on-primary-container': '#C7EBD4',
+        'light-secondary': '#78591E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEED8',
+        'light-on-secondary-container': '#422C00',
+        'light-tertiary': '#361618',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4F2B2C',
+        'light-on-tertiary-container': '#FFEDEC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#DEE4DD',
+        'light-on-surface-variant': '#424843',
+        'light-outline': '#727973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#ABCFB8',
+        'dark-primary': '#ABCFB8',
+        'dark-on-primary': '#163627',
+        'dark-primary-container': '#1B3B2B',
+        'dark-on-primary-container': '#C7EBD4',
+        'dark-secondary': '#E9C07B',
+        'dark-on-secondary': '#422C00',
+        'dark-secondary-container': '#5E4206',
+        'dark-on-secondary-container': '#FFEED8',
+        'dark-tertiary': '#F0B9B9',
+        'dark-on-tertiary': '#492627',
+        'dark-tertiary-container': '#4F2B2C',
+        'dark-on-tertiary-container': '#FFEDEC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#424843',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B928C',
+        'dark-outline-variant': '#424843',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#456553',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '500ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400..700;1,400..600&amp;family=Poppins:wght@300;400;500;600&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-6">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-wide text-light-primary">VELORA</span>
+          <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-widest text-light-secondary">Mansoura · Egypt</span>
+        </a>
+
+        <!-- Desktop Primary Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
+          <a href="/" data-design-text-token="label-lg" class="text-label-lg text-light-primary border-b border-gold pb-0.5">Home</a>
+          <a href="/rooms" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Rooms &amp; Suites</a>
+          <a href="/services" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Services &amp; Dining</a>
+          <a href="/about" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">About Us</a>
+          <a href="/contact" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Contact</a>
+          <a href="/guest" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">My Bookings</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="hidden md:flex items-center gap-3">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="window.location.href='/login'" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm border border-light-primary text-light-primary bg-transparent font-body hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Staff Login</span>
+          </button>
+
+          <a href="/booking" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-body hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Book Now</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-lg py-6">
+        <nav class="flex flex-col gap-4">
+          <a href="/" data-design-text-token="title-md" class="text-title-md text-light-primary">Home</a>
+          <a href="/rooms" data-design-text-token="title-md" class="text-title-md text-light-on-surface-variant">Rooms &amp; Suites</a>
+          <a href="/services" data-design-text-token="title-md" class="text-title-md text-light-on-surface-variant">Services &amp; Dining</a>
+          <a href="/about" data-design-text-token="title-md" class="text-title-md text-light-on-surface-variant">About Us</a>
+          <a href="/contact" data-design-text-token="title-md" class="text-title-md text-light-on-surface-variant">Contact</a>
+          <a href="/guest" data-design-text-token="title-md" class="text-title-md text-light-on-surface-variant">My Bookings</a>
+          <div class="pt-4 border-t border-light-outline-variant flex items-center gap-3">
+            <button type="button" onclick="window.location.href='/login'" class="flex-1 px-4 py-2.5 rounded-sm border border-light-primary text-light-primary text-label-lg">Staff Login</button>
+            <a href="/booking" class="flex-1 text-center px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary text-label-lg">Book Now</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Full-Screen Hero Section + Interactive Booking Search Bar -->
+      <section class="relative min-h-[700px] lg:min-h-[760px] flex flex-col justify-end pb-12 pt-24 overflow-hidden">
+        <img src="/static/images/hero.jpg" alt="VELORA Luxury Hotel &amp; Resort exterior and reflecting pool at twilight in Mansoura" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-light-on-surface/85 via-light-on-surface/45 to-light-on-surface/25"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-gutter-lg flex flex-col gap-10">
+          <div class="max-w-2xl flex flex-col gap-4">
+            <span data-design-text-token="label-md" class="self-start text-label-md uppercase tracking-widest text-light-on-primary border-b border-gold-soft pb-1">
+              VELORA · Mansoura, Egypt
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
+              Experience Luxury Beyond Expectations.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-inverse-on-surface max-w-xl text-pretty">
+              Where Luxury Meets Serenity. A five-star sanctuary along the Nile in Mansoura, pairing quiet architectural warmth with bespoke Egyptian hospitality.
+            </p>
+          </div>
+
+          <!-- Interactive Booking Search Bar -->
+          <form id="booking-bar" novalidate class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 lg:p-6 shadow-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Check-in Date</span>
+                <input id="checkin-date" type="date" value="2026-12-18" class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Check-out Date</span>
+                <input id="checkout-date" type="date" value="2026-12-21" class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Guests</span>
+                <select id="guests-select" class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Room Type</span>
+                <select id="room-type-select" class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="All">All Accommodations</option>
+                  <option value="Deluxe Room">Deluxe Room</option>
+                  <option value="Superior Room">Superior Room</option>
+                  <option value="Executive Suite">Executive Suite</option>
+                  <option value="Presidential Suite">Presidential Suite</option>
+                  <option value="Family Room">Family Room</option>
+                </select>
+              </label>
+
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-light-primary text-light-on-primary font-body hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Search Availability</span>
+              </button>
+            </div>
+            <p id="booking-feedback" hidden role="status" class="mt-3 text-body-sm text-light-primary"></p>
+          </form>
+          <div id="availability-results" class="relative z-10 max-w-7xl mx-auto w-full mt-4"></div>
+        </div>
+      </section>
+
+      <!-- Welcome to VELORA Section -->
+      <section id="about" class="py-section lg:py-section-lg bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <span data-design-text-token="label-md" class="text-label-md uppercase tracking-widest text-light-secondary">
+              Welcome to VELORA
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              A Quiet Sanctuary Crafted for Restorative Stays
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              Set amid manicured riverfront gardens in Mansoura, VELORA brings together sunlit limestone architecture, bespoke Egyptian craftsmanship, and attentive, unhurried service for business travelers and leisure guests alike.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-light-outline-variant">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums counter-value" data-target="120">120</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Rooms &amp; Suites</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">5-Star</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Hospitality Standard</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">24/7</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Private Concierge</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">4.9</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Guest Rating</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-low">
+              <img src="/static/images/lobby.jpg" alt="VELORA Mansoura sunlit travertine lobby with indoor palms" class="w-full aspect-[4/3] object-cover hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Rooms & Suites -->
+      <section id="rooms" class="py-section lg:py-section-lg bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="max-w-xl flex flex-col gap-3">
+              <span data-design-text-token="label-md" class="text-label-md uppercase tracking-widest text-light-secondary">
+                Accommodations
+              </span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+                Featured Rooms &amp; Suites
+              </h2>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+                Thoughtfully proportioned interiors dressed in warm ivory, natural oak, and fine Egyptian cotton.
+              </p>
+            </div>
+            <a href="/rooms" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="self-start md:self-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm border border-light-primary text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">View All 5 Room Types</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- Deluxe Room -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <div class="overflow-hidden aspect-[4/3] bg-light-surface-container">
+                  <img src="/static/images/deluxe-room.jpg" alt="Deluxe Room with king bed and warm morning light" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Available</span>
+                    <span data-design-text-token="title-lg" class="text-title-lg text-light-primary tabular-nums">$240<span class="text-body-sm text-light-on-surface-variant">/night</span></span>
+                  </div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Deluxe Room</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
+                    42 m² · Up to 2 Guests · King Bed · Garden View
+                  </p>
+                  <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+                    Calm ivory sanctuary featuring a bespoke writing desk, rainfall marble shower, and private Juliet balcony.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-4 border-t border-light-outline-variant flex items-center gap-3">
+                <button type="button" onclick="openBookingModal(&#39;Deluxe Room&#39;, 240)" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Book Now</span>
+                </button>
+                <a href="/rooms/deluxe-room" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">View Details</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Executive Suite -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <div class="overflow-hidden aspect-[4/3] bg-light-surface-container">
+                  <img src="/static/images/executive-suite.jpg" alt="Executive Suite living salon with forest green velvet seating" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Available</span>
+                    <span data-design-text-token="title-lg" class="text-title-lg text-light-primary tabular-nums">$420<span class="text-body-sm text-light-on-surface-variant">/night</span></span>
+                  </div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Executive Suite</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
+                    68 m² · Up to 3 Guests · King Bed · Nile View
+                  </p>
+                  <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+                    Separate living salon, deep soaking tub, and priority access to our executive lounge and thermal spa.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-4 border-t border-light-outline-variant flex items-center gap-3">
+                <button type="button" onclick="openBookingModal(&#39;Executive Suite&#39;, 420)" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Book Now</span>
+                </button>
+                <a href="/rooms/executive-suite" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">View Details</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Presidential Suite -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <div class="overflow-hidden aspect-[4/3] bg-light-surface-container">
+                  <img src="/static/images/presidential-suite.jpg" alt="Presidential Suite panoramic living room" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+                </div>
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">2 Suites Left</span>
+                    <span data-design-text-token="title-lg" class="text-title-lg text-light-primary tabular-nums">$890<span class="text-body-sm text-light-on-surface-variant">/night</span></span>
+                  </div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Presidential Suite</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
+                    135 m² · Up to 4 Guests · Master King · Private Terrace
+                  </p>
+                  <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+                    Top-floor residence with panoramic riverfront views, private dining salon, and dedicated 24-hour butler.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 pb-6 pt-4 border-t border-light-outline-variant flex items-center gap-3">
+                <button type="button" onclick="openBookingModal(&#39;Presidential Suite&#39;, 890)" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Book Now</span>
+                </button>
+                <a href="/rooms/presidential-suite" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">View Details</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Facilities & Dining Preview -->
+      <section id="facilities" class="py-section lg:py-section-lg bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-12">
+          <div class="max-w-xl flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="text-label-md uppercase tracking-widest text-light-secondary">
+              Facilities &amp; Culinary
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Wellness, Leisure &amp; Fine Dining
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+              <div class="overflow-hidden aspect-[4/3]">
+                <img src="/static/images/pool.jpg" alt="Heated infinity pool surrounded by limestone deck" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Infinity Pool &amp; Cabanas</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+                  Temperature-controlled outdoor pool bordered by olive trees, private shaded cabanas, and poolside refreshment service.
+                </p>
+              </div>
+            </article>
+
+            <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+              <div class="overflow-hidden aspect-[4/3]">
+                <img src="/static/images/spa.jpg" alt="VELORA Thermal Spa and vitality pool" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Spa &amp; Wellness Center</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+                  Six private treatment suites, traditional marble hammam, vitality pool, and botanical aromatherapy rituals.
+                </p>
+              </div>
+            </article>
+
+            <article id="dining" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+              <div class="overflow-hidden aspect-[4/3]">
+                <img src="/static/images/restaurant.jpg" alt="Al-Nile fine dining restaurant at VELORA" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+              </div>
+              <div class="p-6 flex flex-col gap-2">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Al-Nile Signature Dining</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+                  Contemporary Mediterranean and Egyptian seasonal tasting menus curated daily from local Delta harvests.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Concise Service Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+            <div class="p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center gap-3">
+              <span class="material-symbols-outlined text-light-primary text-[22px]">fitness_center</span>
+              <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Fitness Studio</span>
+            </div>
+            <div class="p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center gap-3">
+              <span class="material-symbols-outlined text-light-primary text-[22px]">meeting_room</span>
+              <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Conference Salons</span>
+            </div>
+            <div class="p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center gap-3">
+              <span class="material-symbols-outlined text-light-primary text-[22px]">room_service</span>
+              <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">24/7 Room Service</span>
+            </div>
+            <div class="p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center gap-3">
+              <span class="material-symbols-outlined text-light-primary text-[22px]">concierge</span>
+              <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Private Concierge</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Special Offers -->
+      <section class="py-section bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-8">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="text-label-md uppercase tracking-widest text-light-secondary">Curated Packages</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Special Offers</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-3">
+                <span data-design-text-token="label-sm" class="self-start px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Save 15% · Weekend Escape</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Nile Serenity Retreat</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+                  Two nights in an Executive Suite with daily breakfast at Al-Nile, a 60-minute couples thermal spa ritual, and 16:00 late check-out.
+                </p>
+              </div>
+              <div>
+                <button type="button" onclick="openBookingModal(&#39;Nile Serenity Retreat&#39;, 357)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Claim Offer</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-3">
+                <span data-design-text-token="label-sm" class="self-start px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Complimentary 5th Night</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Extended Sanctuary Stay</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+                  Reserve four consecutive nights in any Deluxe Room or Suite and enjoy your fifth night with our compliments, including private airport transfer.
+                </p>
+              </div>
+              <div>
+                <button type="button" onclick="openBookingModal(&#39;Extended Sanctuary Stay&#39;, 240)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm border border-light-primary text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Reserve Extended Stay</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guest Testimonials & Image Gallery -->
+      <section class="py-section lg:py-section-lg bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-16">
+
+          <!-- Testimonials -->
+          <div class="flex flex-col gap-8">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="text-label-md uppercase tracking-widest text-light-secondary">Guest Reflections</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Words From Our Guests</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              <blockquote class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface text-pretty">
+                  “The stillness of the Nile terrace at dawn and the warmth of the reception team made our week in Mansoura unforgettable.”
+                </p>
+                <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+                  <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Layla El-Shenawy</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Cairo</span>
+                </footer>
+              </blockquote>
+
+              <blockquote class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface text-pretty">
+                  “Every detail—from the limestone lobby to the Executive Suite&#39;s quiet study—feels considered and deeply restful.”
+                </p>
+                <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+                  <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Karim Mansour</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">London</span>
+                </footer>
+              </blockquote>
+
+              <blockquote class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface text-pretty">
+                  “Al-Nile&#39;s seasonal tasting menu and the thermal hammam rival the finest resorts in the Mediterranean.”
+                </p>
+                <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+                  <span data-design-text-token="title-md" class="text-title-md text-light-on-surface">Hana Zaki</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Alexandria</span>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+
+          <!-- Gallery Strip -->
+          <div class="flex flex-col gap-6">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Inside VELORA</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="overflow-hidden rounded-md border border-light-outline-variant aspect-[4/3]">
+                <img src="/static/images/lobby.jpg" alt="VELORA Lobby Architecture" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+              </div>
+              <div class="overflow-hidden rounded-md border border-light-outline-variant aspect-[4/3]">
+                <img src="/static/images/presidential-suite.jpg" alt="Presidential Suite Salon" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+              </div>
+              <div class="overflow-hidden rounded-md border border-light-outline-variant aspect-[4/3]">
+                <img src="/static/images/pool.jpg" alt="Resort Infinity Pool" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+              </div>
+              <div class="overflow-hidden rounded-md border border-light-outline-variant aspect-[4/3]">
+                <img src="/static/images/restaurant.jpg" alt="Al-Nile Restaurant" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-image-hover ease-image-hover">
+              </div>
+            </div>
+          </div>
+
+          <!-- Newsletter Subscription -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-8 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-lg flex flex-col gap-2">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Private Invitations &amp; Seasonal Offers</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+                Receive seasonal tasting menus, suite previews, and members-only rates from VELORA Mansoura.
+              </p>
+            </div>
+            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+              <input id="newsletter-email" type="email" required placeholder="Enter your email address" class="sm:w-72 px-4 py-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="submit" class="px-6 py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Subscribe</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Elegant Footer -->
+    <footer id="contact" class="bg-light-primary text-light-on-primary py-14">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">VELORA</span>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-primary-container max-w-sm">
+            Where Luxury Meets Serenity. Five-star hotel and resort on the Nile Corniche in Mansoura, Egypt.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <span data-design-text-token="label-md" class="text-label-md uppercase tracking-wider text-gold-soft">Explore</span>
+          <a href="#rooms" data-design-text-token="body-md" class="text-body-md text-light-on-primary-container hover:text-light-on-primary">Rooms &amp; Suites</a>
+          <a href="#facilities" data-design-text-token="body-md" class="text-body-md text-light-on-primary-container hover:text-light-on-primary">Facilities &amp; Spa</a>
+          <a href="#dining" data-design-text-token="body-md" class="text-body-md text-light-on-primary-container hover:text-light-on-primary">Al-Nile Dining</a>
+          <a href="#about" data-design-text-token="body-md" class="text-body-md text-light-on-primary-container hover:text-light-on-primary">About VELORA</a>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <span data-design-text-token="label-md" class="text-label-md uppercase tracking-wider text-gold-soft">Contact</span>
+          <span data-design-text-token="body-md" class="text-body-md text-light-on-primary-container">Corniche El-Nile, Mansoura, Egypt</span>
+          <span data-design-text-token="body-md" class="text-body-md text-light-on-primary-container tabular-nums">+20 50 220 4800</span>
+          <span data-design-text-token="body-md" class="text-body-md text-light-on-primary-container">concierge@velora-mansoura.com</span>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-lg mt-10 pt-6 border-t border-light-primary-container flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span data-design-text-token="body-sm" class="text-body-sm text-light-on-primary-container">© 2026 VELORA Luxury Hotel &amp; Resort. All rights reserved.</span>
+        <span data-design-text-token="body-sm" class="text-body-sm text-light-on-primary-container">Mansoura, Dakahlia · Egypt</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Quick Booking Dialog -->
+  <div id="booking-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-on-surface/60">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-md w-full p-6 flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-wider text-light-secondary">Instant Reservation</span>
+          <h3 id="modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Reserve Your Stay</h3>
+        </div>
+        <button type="button" onclick="closeBookingModal()" aria-label="Close dialog" class="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <form id="modal-booking-form" class="flex flex-col gap-4">
+        <div class="p-3.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+          <span id="modal-room-name" data-design-text-token="title-md" class="text-title-md text-light-on-surface">Deluxe Room</span>
+          <span id="modal-room-rate" data-design-text-token="title-md" class="text-title-md text-light-primary tabular-nums">$240 / night</span>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Guest Full Name</span>
+          <input id="modal-guest-name" type="text" required placeholder="e.g. Nadia El-Masry" class="px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Email Address</span>
+          <input id="modal-guest-email" type="email" required placeholder="guest@example.com" class="px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Phone Number</span>
+          <input id="modal-guest-phone" type="tel" required placeholder="+20 1xxxxxxxxx" class="px-3.5 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface">
+        </label>
+        <p id="modal-booking-summary" class="text-body-sm text-light-on-surface-variant"></p>
+        <button type="submit" class="w-full py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="text-label-lg">Confirm Reservation</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast-box" hidden role="status" class="fixed bottom-6 right-6 z-50 max-w-sm bg-light-primary text-light-on-primary border border-gold rounded-md p-4 shadow-lg flex items-start gap-3">
+    <span class="material-symbols-outlined text-gold-soft text-[20px]">check_circle</span>
+    <div class="flex flex-col gap-0.5">
+      <span id="toast-title" data-design-text-token="title-md" class="text-title-md text-light-on-primary">Notice</span>
+      <span id="toast-message" data-design-text-token="body-sm" class="text-body-sm text-light-on-primary-container"></span>
+    </div>
+  </div>
+
+  <script>
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn?.addEventListener('click', () => {
+      const isHidden = mobileMenu.hasAttribute('hidden');
+      if (isHidden) { mobileMenu.removeAttribute('hidden'); mobileBtn.setAttribute('aria-expanded', 'true'); }
+      else { mobileMenu.setAttribute('hidden', ''); mobileBtn.setAttribute('aria-expanded', 'false'); }
+    });
+
+    function openToast(title, message) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-message').textContent = message;
+      box.removeAttribute('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.setAttribute('hidden', ''), 5000);
+    }
+
+    function dateString(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+    function initializeDates() {
+      const checkin = document.getElementById('checkin-date');
+      const checkout = document.getElementById('checkout-date');
+      const today = new Date(); today.setHours(0,0,0,0);
+      const first = new Date(today); first.setDate(first.getDate() + 1);
+      const second = new Date(first); second.setDate(second.getDate() + 3);
+      checkin.min = dateString(today);
+      checkout.min = dateString(today);
+      if (!checkin.value || checkin.value < dateString(today)) checkin.value = dateString(first);
+      if (!checkout.value || checkout.value <= checkin.value) checkout.value = dateString(second);
+      checkin.addEventListener('change', () => {
+        checkout.min = checkin.value;
+        if (checkout.value <= checkin.value) {
+          const d = new Date(`${checkin.value}T00:00:00`); d.setDate(d.getDate()+1);
+          checkout.value = dateString(d);
+        }
+      });
+    }
+    initializeDates();
+
+    let currentBooking = null;
+    const roomRates = {
+      'Deluxe Room': 240,
+      'Superior Room': 300,
+      'Executive Suite': 420,
+      'Presidential Suite': 890,
+      'Family Room': 520
+    };
+    function getSearchDetails() {
+      return {
+        check_in: document.getElementById('checkin-date').value,
+        check_out: document.getElementById('checkout-date').value,
+        guests: Number(document.getElementById('guests-select').value || 1)
+      };
+    }
+    function validDates(checkin, checkout) {
+      return Boolean(checkin && checkout && checkout > checkin && checkin >= dateString(new Date()));
+    }
+    function openBookingModal(roomName, rate, roomType) {
+      const dates = getSearchDetails();
+      if (!validDates(dates.check_in, dates.check_out)) {
+        openToast('Choose your dates', 'Please select valid check-in and check-out dates first.');
+        document.getElementById('booking-bar').scrollIntoView({behavior:'smooth', block:'center'});
+        return;
+      }
+      const normalizedType = roomType || (roomRates[roomName] ? roomName : (roomName === 'Nile Serenity Retreat' ? 'Executive Suite' : 'Deluxe Room'));
+      currentBooking = {...dates, room_type: normalizedType};
+      document.getElementById('modal-room-name').textContent = roomName;
+      const displayRate = roomRates[normalizedType] || rate;
+      document.getElementById('modal-room-rate').textContent = `$${displayRate} / night`;
+      document.getElementById('modal-booking-summary').textContent = `${dates.check_in} to ${dates.check_out} · ${dates.guests} guest(s) · Room category: ${normalizedType}`;
+      document.getElementById('booking-modal').removeAttribute('hidden');
+    }
+    function closeBookingModal() { document.getElementById('booking-modal').setAttribute('hidden', ''); }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function renderAvailability(data) {
+      const container = document.getElementById('availability-results');
+      const rows = data.rooms || [];
+      if (!rows.length || rows.every(r => r.available_count < 1)) {
+        container.innerHTML = `<div class="bg-white border border-light-outline-variant rounded-md p-5 text-light-on-surface"><strong>No matching rooms available.</strong><p class="mt-1 text-sm">Try different dates, guest numbers, or room categories.</p></div>`;
+        return;
+      }
+      container.innerHTML = `<div class="bg-white border border-light-outline-variant rounded-md p-5 shadow-lg"><div class="flex flex-wrap justify-between gap-2 mb-4"><div><strong class="text-light-primary">Available accommodations</strong><p class="text-sm text-light-on-surface-variant">${escapeHtml(data.check_in)} to ${escapeHtml(data.check_out)} · ${data.nights} night(s) · ${data.guests} guest(s)</p></div><span class="text-sm text-light-on-surface-variant">Live room inventory</span></div><div class="grid md:grid-cols-2 gap-3">${rows.filter(r => r.available_count > 0).map(r => `<div class="border border-light-outline-variant rounded-sm p-4 flex items-center justify-between gap-4"><div><strong>${escapeHtml(r.room_type)}</strong><p class="text-sm text-light-on-surface-variant">${r.available_count} room(s) available · Up to ${r.capacity} guests</p><p class="text-light-primary font-semibold mt-1">$${r.rate} <span class="text-xs font-normal">/ night</span></p></div><button type="button" data-book-room="${escapeHtml(r.room_type)}" data-book-rate="${r.rate}" class="px-4 py-2 bg-light-primary text-white rounded-sm text-sm hover:bg-light-primary-container">Book</button></div>`).join('')}</div></div>`;
+      container.querySelectorAll('[data-book-room]').forEach(button => button.addEventListener('click', () => openBookingModal(button.dataset.bookRoom, Number(button.dataset.bookRate), button.dataset.bookRoom)));
+    }
+
+    document.getElementById('booking-bar')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const dates = getSearchDetails();
+      const roomType = document.getElementById('room-type-select').value;
+      const feedback = document.getElementById('booking-feedback');
+      if (!validDates(dates.check_in, dates.check_out)) {
+        feedback.textContent = 'Please select a check-out date after check-in and choose a future check-in date.';
+        feedback.className = 'mt-3 text-body-sm text-light-error'; feedback.removeAttribute('hidden'); return;
+      }
+      const params = new URLSearchParams({...dates, room_type: roomType});
+      try {
+        const response = await fetch(`/api/availability?${params}`);
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not check availability.');
+        feedback.textContent = 'Availability checked against the hotel reservation database.';
+        feedback.className = 'mt-3 text-body-sm text-light-primary'; feedback.removeAttribute('hidden');
+        renderAvailability(result);
+      } catch (error) { openToast('Availability error', error.message); }
+    });
+
+    document.getElementById('modal-booking-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!currentBooking) return;
+      const payload = {
+        ...currentBooking,
+        name: document.getElementById('modal-guest-name').value.trim(),
+        email: document.getElementById('modal-guest-email').value.trim(),
+        phone: document.getElementById('modal-guest-phone').value.trim()
+      };
+      const submitButton = event.currentTarget.querySelector('button[type="submit"]');
+      submitButton.disabled = true; submitButton.textContent = 'Saving reservation...';
+      try {
+        const response = await fetch('/api/bookings', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Unable to save this reservation.');
+        closeBookingModal();
+        event.currentTarget.reset();
+        openToast('Reservation saved', `${result.booking_ref} · ${result.room_type} · Total $${result.total_price}. Your reservation is stored in the hotel database.`);
+        document.getElementById('booking-feedback').textContent = `Reservation ${result.booking_ref} saved successfully.`;
+        document.getElementById('booking-feedback').removeAttribute('hidden');
+      } catch (error) { openToast('Booking not completed', error.message); }
+      finally { submitButton.disabled = false; submitButton.innerHTML = '<span data-design-text-token="label-lg" class="text-label-lg">Confirm Reservation</span>'; }
+    });
+
+    document.getElementById('newsletter-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      try {
+        const response = await fetch('/api/newsletter', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:input.value.trim()})});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Subscription failed.');
+        input.value = ''; openToast('Subscribed', 'Your email was saved to the VELORA mailing list.');
+      } catch (error) { openToast('Subscription error', error.message); }
+    });
+  </script>
+
+
+</body></html>

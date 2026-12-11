@@ -1,0 +1,84 @@
+{% extends "_base.html" %}
+{% block title %}Rooms &amp; Suites | VELORA Mansoura{% endblock %}
+{% block content %}
+<section class="bg-light-primary text-light-on-primary py-16">
+  <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-3">
+    <span class="text-label-md uppercase tracking-widest text-gold-soft">Accommodations</span>
+    <h1 class="font-headline text-display-lg-mobile md:text-display-lg">Rooms &amp; Suites</h1>
+    <p class="text-body-lg text-light-on-primary-container max-w-2xl">Five distinct accommodation categories dressed in warm ivory, natural oak, and fine Egyptian cotton. Live rates and inventory synced directly with VELORA reservations.</p>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-8">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="text-label-md text-light-on-surface flex items-center gap-2">
+          Guests:
+          <select id="filter-guests" class="px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+            <option value="1">1+ Guests</option>
+            <option value="2">2+ Guests</option>
+            <option value="3">3+ Guests</option>
+            <option value="4">4+ Guests</option>
+            <option value="5">5 Guests</option>
+          </select>
+        </label>
+        <label class="text-label-md text-light-on-surface flex items-center gap-2">
+          Max Rate:
+          <select id="filter-rate" class="px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+            <option value="9999">Any Price</option>
+            <option value="300">Up to $300 / night</option>
+            <option value="500">Up to $500 / night</option>
+            <option value="900">Up to $900 / night</option>
+          </select>
+        </label>
+      </div>
+      <span id="room-match-count" class="text-body-sm text-light-on-surface-variant">{{ catalog|length }} room categories</span>
+    </div>
+
+    <div id="rooms-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for room in catalog %}
+      <article class="room-card group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md" data-capacity="{{ room.capacity }}" data-rate="{{ room.rate }}">
+        <div>
+          <div class="overflow-hidden aspect-[4/3] bg-light-surface-container">
+            <img src="{{ room.image }}" alt="{{ room.room_type }}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+          </div>
+          <div class="p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">{{ room.clean_count }} / {{ room.total_count }} Clean</span>
+              <span class="text-title-lg text-light-primary tabular-nums">${{ "%.0f"|format(room.rate) }}<span class="text-body-sm text-light-on-surface-variant">/night</span></span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">{{ room.room_type }}</h2>
+            <p class="text-body-sm text-light-on-surface-variant">{{ room.size }} · Up to {{ room.capacity }} Guests · {{ room.bed }} · {{ room.view }}</p>
+            <p class="text-body-md text-light-on-surface-variant">{{ room.summary }}</p>
+          </div>
+        </div>
+        <footer class="px-6 pb-6 pt-4 border-t border-light-outline-variant flex items-center gap-3">
+          <a href="/booking?room_type={{ room.room_type|urlencode }}" class="flex-1 text-center px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors">Book Now</a>
+          <a href="/rooms/{{ room.slug }}" class="flex-1 text-center px-4 py-2.5 rounded-sm border border-light-outline-variant text-light-on-surface text-label-lg hover:bg-light-surface-container-low transition-colors">Details</a>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const gSel = document.getElementById('filter-guests');
+  const rSel = document.getElementById('filter-rate');
+  function applyFilters() {
+    const minCap = Number(gSel.value);
+    const maxRate = Number(rSel.value);
+    let shown = 0;
+    document.querySelectorAll('.room-card').forEach(card => {
+      const ok = Number(card.dataset.capacity) >= minCap && Number(card.dataset.rate) <= maxRate;
+      card.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    document.getElementById('room-match-count').textContent = `${shown} room ${shown === 1 ? 'category' : 'categories'}`;
+  }
+  gSel.addEventListener('change', applyFilters);
+  rSel.addEventListener('change', applyFilters);
+</script>
+{% endblock %}

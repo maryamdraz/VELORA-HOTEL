@@ -1,0 +1,167 @@
+{% extends "_base.html" %}
+{% block title %}Book Your Stay | VELORA Mansoura{% endblock %}
+{% block content %}
+<section class="bg-light-primary text-light-on-primary py-14">
+  <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-2">
+    <span class="text-label-md uppercase tracking-widest text-gold-soft">Instant Reservation</span>
+    <h1 class="font-headline text-display-lg-mobile md:text-display-lg">Reserve Your Stay</h1>
+    <p class="text-body-lg text-light-on-primary-container max-w-2xl">Check real-time room availability and confirm your reservation directly in the VELORA database.</p>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-7 flex flex-col gap-6">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6">
+        <h2 class="font-headline text-headline-sm mb-4">1. Choose Dates &amp; Guests</h2>
+        <form id="bk-search" class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Check-in</span>
+            <input id="bk-in" type="date" required class="px-3 py-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Check-out</span>
+            <input id="bk-out" type="date" required class="px-3 py-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Guests</span>
+            <select id="bk-guests" class="px-3 py-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+            </select>
+          </label>
+          <button type="submit" class="px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors">Check Availability</button>
+        </form>
+      </div>
+
+      <div id="bk-results" class="flex flex-col gap-3">
+        <div class="p-6 bg-light-surface-container-low border border-light-outline-variant rounded-md text-body-md text-light-on-surface-variant">Loading live room availability...</div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 sticky top-28">
+      <h2 class="font-headline text-headline-sm mb-4">2. Guest Details &amp; Confirmation</h2>
+      <form id="bk-confirm" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">Selected Room Category *</span>
+          <select id="bk-room-type" required class="px-3.5 py-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+            {% for item in catalog %}
+            <option value="{{ item.room_type }}" data-rate="{{ item.rate }}" {{ 'selected' if selected_type==item.room_type else '' }}>{{ item.room_type }} (${{ "%.0f"|format(item.rate) }}/night)</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">Full Name *</span>
+          <input id="bk-name" type="text" required placeholder="e.g. Nadia El-Masry" class="px-3.5 py-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">Email Address *</span>
+          <input id="bk-email" type="email" required placeholder="guest@example.com" class="px-3.5 py-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">Phone Number *</span>
+          <input id="bk-phone" type="tel" required placeholder="+20 1xxxxxxxxx" class="px-3.5 py-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md">
+        </label>
+        <div id="bk-summary" class="p-3.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface-variant"></div>
+        <button id="bk-submit" type="submit" class="w-full py-3 rounded-sm bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors">Confirm Reservation</button>
+      </form>
+      <div id="bk-receipt" hidden class="mt-5 p-4 rounded-sm bg-light-primary-container text-light-primary text-body-sm flex flex-col gap-2"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const inEl = document.getElementById('bk-in');
+  const outEl = document.getElementById('bk-out');
+  const guestsEl = document.getElementById('bk-guests');
+  const typeEl = document.getElementById('bk-room-type');
+  function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+  const t = new Date(); t.setHours(0,0,0,0);
+  const d1 = new Date(t); d1.setDate(d1.getDate()+1);
+  const d2 = new Date(d1); d2.setDate(d2.getDate()+2);
+  inEl.min = iso(t); inEl.value = iso(d1);
+  outEl.min = iso(d1); outEl.value = iso(d2);
+
+  function updateSummary(){
+    const a = new Date(inEl.value+'T00:00:00'), b = new Date(outEl.value+'T00:00:00');
+    const nights = Math.max(0, Math.round((b-a)/86400000));
+    const rate = Number(typeEl.selectedOptions[0]?.dataset.rate || 0);
+    document.getElementById('bk-summary').innerHTML = nights > 0
+      ? `<strong>${nights} night(s)</strong> · ${escapeHtml(typeEl.value)} · Estimated total: <strong class="text-light-primary">$${(nights*rate).toFixed(2)}</strong>`
+      : 'Select a valid check-out date after check-in.';
+  }
+
+  async function checkAvail(){
+    const box = document.getElementById('bk-results');
+    box.innerHTML = '<div class="p-5 bg-light-surface-container-low rounded-md text-body-sm">Checking live room availability...</div>';
+    try {
+      const p = new URLSearchParams({check_in:inEl.value, check_out:outEl.value, guests:guestsEl.value, room_type:'All'});
+      const res = await fetch('/api/availability?'+p);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not check availability');
+      box.innerHTML = data.rooms.map(r => `
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-4">
+          <div>
+            <strong class="font-headline text-title-lg">${escapeHtml(r.room_type)}</strong>
+            <p class="text-body-sm text-light-on-surface-variant">${r.available_count} room(s) available · Up to ${r.capacity} guests · $${r.rate}/night</p>
+          </div>
+          <button type="button" data-pick="${escapeHtml(r.room_type)}" ${r.available_count<1?'disabled':''} class="px-4 py-2 rounded-sm text-label-lg ${r.available_count<1?'bg-gray-200 text-gray-500 cursor-not-allowed':'bg-light-primary text-white hover:bg-light-primary-container'}">${r.available_count<1?'Sold Out':'Select'}</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-pick]').forEach(btn => btn.addEventListener('click', () => {
+        typeEl.value = btn.dataset.pick;
+        updateSummary();
+        openToast('Room Selected', `${btn.dataset.pick} selected for your stay.`);
+      }));
+    } catch (err) {
+      box.innerHTML = `<div class="p-4 rounded-md bg-red-50 border border-red-200 text-light-error text-body-sm">${escapeHtml(err.message)}</div>`;
+    }
+    updateSummary();
+  }
+
+  inEl.addEventListener('change', () => { outEl.min = inEl.value; if (outEl.value <= inEl.value){const n=new Date(inEl.value+'T00:00:00');n.setDate(n.getDate()+1);outEl.value=iso(n);} checkAvail(); });
+  outEl.addEventListener('change', checkAvail);
+  guestsEl.addEventListener('change', checkAvail);
+  typeEl.addEventListener('change', updateSummary);
+  document.getElementById('bk-search').addEventListener('submit', e => { e.preventDefault(); checkAvail(); });
+
+  document.getElementById('bk-confirm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('bk-submit');
+    const receipt = document.getElementById('bk-receipt');
+    btn.disabled = true; btn.textContent = 'Confirming...';
+    receipt.setAttribute('hidden', '');
+    try {
+      const res = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          name: document.getElementById('bk-name').value.trim(),
+          email: document.getElementById('bk-email').value.trim(),
+          phone: document.getElementById('bk-phone').value.trim(),
+          room_type: typeEl.value,
+          check_in: inEl.value,
+          check_out: outEl.value,
+          guests: Number(guestsEl.value),
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Booking failed.');
+      receipt.innerHTML = `<strong>Reservation Confirmed!</strong><div>Reference: <b>${escapeHtml(data.booking_ref)}</b> · Room ${escapeHtml(data.room_number)} (${escapeHtml(data.room_type)}) · Total: <b>$${Number(data.total_price).toFixed(2)}</b></div><a href="/guest" class="underline font-medium">View in Guest Dashboard →</a>`;
+      receipt.removeAttribute('hidden');
+      openToast('Reservation Confirmed', `Booking ${data.booking_ref} saved.`);
+      checkAvail();
+    } catch (err) {
+      openToast('Booking Error', err.message, true);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Confirm Reservation';
+    }
+  });
+
+  checkAvail();
+</script>
+{% endblock %}
